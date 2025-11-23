@@ -1,0 +1,73 @@
+<!-- templates/eventos/lista_eventos.html -->
+{% extends 'base.html' %}
+
+{% block title %}Lista de Eventos{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Eventos</h1>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input type="text" name="busca" class="form-control"
+               placeholder="Buscar por título..."
+               value="{{ busca }}">
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Buscar</button>
+    </div>
+    <div class="col-md-4 text-end">
+        {% if user.is_authenticated %}
+            <a href="{% url 'eventos:criar_evento' %}" class="btn btn-success">
+                + Novo Evento
+            </a>
+        {% else %}
+            <small class="text-muted">Faça login para criar eventos.</small>
+        {% endif %}
+    </div>
+</form>
+
+{% if eventos %}
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Data</th>
+                <th>Horário</th>
+                <th>Local</th>
+                <th>Participantes</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for evento in eventos %}
+            {% with total=evento.total_participantes %}
+            <tr>
+                <td>
+                    <a href="{% url 'eventos:detalhe_evento' evento.pk %}">
+                        {{ evento.titulo }}
+                    </a>
+                </td>
+                <td>{{ evento.data|date:"d/m/Y" }}</td>
+                <td>{{ evento.horario|time:"H:i" }}</td>
+                <td>{{ evento.local.nome }}</td>
+                <td>{{ total }}</td>
+                <td>
+                    {% if evento.data <= limite_proximos and evento.data >= hoje %}
+                        <span class="badge bg-warning text-dark">Próximo</span>
+                    {% endif %}
+                    {% if total <= 5 %}
+                        <span class="badge bg-danger">Poucos participantes</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endwith %}
+        {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="alert alert-info">
+        Nenhum evento encontrado.
+    </div>
+{% endif %}
+
+{% endblock %}

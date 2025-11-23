@@ -1,0 +1,48 @@
+<!-- templates/eventos/form_evento.html -->
+{% extends 'base.html' %}
+
+{% block title %}Novo Evento{% endblock %}
+
+{% block content %}
+<h1>Novo Evento</h1>
+
+<form method="post" class="row g-3">
+    {% csrf_token %}
+
+    <div class="col-md-6">
+        <label class="form-label">Título</label>
+        <input type="text" name="titulo" class="form-control" required>
+    </div>
+
+    <div class="col-md-12">
+        <label class="form-label">Descrição</label>
+        <textarea name="descricao" class="form-control" rows="4" required></textarea>
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label">Data</label>
+        <input type="date" name="data" class="form-control" required>
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label">Horário</label>
+        <input type="time" name="horario" class="form-control" required>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">Local</label>
+        <select name="local" class="form-select" required>
+            <option value="">Selecione...</option>
+            {% for local in locais %}
+                <option value="{{ local.id }}">{{ local.nome }} (cap: {{ local.capacidade }})</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a href="{% url 'eventos:lista_eventos' %}" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+{% endblock %}

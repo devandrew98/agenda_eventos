@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirmar Presença{% endblock %}
+
+{% block content %}
+
+<h1>Confirmar Presença no Evento</h1>
+
+<p><strong>Evento:</strong> {{ evento.titulo }}</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label for="participante">Selecione seu perfil:</label>
+    <select name="participante" class="form-select" required>
+        <option value="">Selecione...</option>
+        {% for p in participantes %}
+            <option value="{{ p.id }}">{{ p.nome }} ({{ p.email }})</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit" class="btn btn-success mt-3">Confirmar</button>
+</form>
+
+<a href="{% url 'eventos:detalhe_evento' evento.id %}" class="btn btn-secondary mt-3">Voltar</a>
+
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block title %}Logout{% endblock %}
+
+{% block content %}
+<div class="alert alert-info">
+    Você saiu do sistema.
+</div>
+<a href="{% url 'login' %}" class="btn btn-primary">Entrar novamente</a>
+{% endblock %}
